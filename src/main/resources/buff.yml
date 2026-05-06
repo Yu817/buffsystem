@@ -1,0 +1,394 @@
+# Buff 插件設定檔
+# 說明：
+# 1. 所有文字顏色代碼請使用 '&' 符號。
+# 2. 價格設定：
+#    - price-vault: 金幣價格 (不需要請設為 0)
+#    - price-points: 極光幣價格 (不需要請設為 0)
+# 3. 物品描述 (lore) 中的價格會由程式自動生成，您無需手動填寫。
+
+# MySQL 資料庫設定
+database:
+  enabled: true # 設定為 true 來啟用 MySQL 功能
+  host: "localhost"
+  port: 3306
+  database: "your_database_name"
+  username: "your_username"
+  password: "your_password"
+  # 連線池設定 (建議保持預設)
+  pool-settings:
+    maximum-pool-size: 10
+    minimum-idle: 10
+    connection-timeout: 30000 # 30 秒
+
+# 商店 GUI 設定
+gui:
+  title: "&6&lBuff 商店"
+  size: 54  # 必須是 9 的倍數
+  # GUI 中的控制按鈕設定
+  previous-page-item:
+    material: ARROW
+    slot: 45
+    name: "&a上一頁"
+    lore:
+      - "&7點擊返回上一頁"
+  next-page-item:
+    material: ARROW
+    slot: 53
+    name: "&a下一頁"
+    lore:
+      - "&7點擊查看下一頁"
+  close-item:
+    material: BARRIER
+    slot: 49
+    name: "&c關閉"
+    lore:
+      - "&7點擊關閉介面"
+  clear-effects-item:
+    material: MILK_BUCKET
+    slot: 48
+    name: "&f&l清除所有 Buff" # 更新名稱以更具體
+    lore:
+      - "&7點擊此按鈕將移除您身上"
+      - "&7由本商店購買的所有 Buff 效果。"
+      - ""
+      - "&c&l請謹慎使用！"
+
+# 訊息設定 (繁體中文)
+messages:
+  no-permission: "&c您沒有權限使用此指令！"
+  insufficient-vault: "&c金幣不足！ 需要 &e{required}&c, 您目前只有 &e{current}&c。"
+  insufficient-points: "&c極光幣不足！ 需要 &b{required}&c, 您目前只有 &b{current}&c。"
+  buff-already-active: "&e此 Buff 已經在啟用狀態！"
+  buff-activated: "&a已成功啟用 Buff: &f{buff}"
+  currency-not-found: "&c經濟系統未找到，請聯繫管理員。"
+  purchase-failed: "&c購買失敗，請稍後再試或聯繫管理員。"
+  reload-success: "&a設定檔重載成功！"
+  effects-cleared: "&a您身上的所有藥水效果已被清除！" # 保留但建議移除或備註，因為已不使用
+  no-buffs-to-clear: "&c您目前沒有任何活躍的 Buff！" # 新增
+  buffs-cleared: "&a所有 Buff 已清除！" # 新增
+  buff-expired: "&c您的 Buff &f{buff} &c已過期！" # 新增，與 PlayerBuffManager 一致
+
+# Buff 列表設定
+buffs:
+  speed:
+    name: "&a速度提升"
+    material: SUGAR
+    effect: SPEED
+    amplifier: 1
+    duration: 600  # 秒
+    price-vault: 100
+    price-points: 0
+    lore:
+      - "&7效果: &f速度提升 II"
+      - "&7持續時間: &f10 分鐘"
+  jump:
+    name: "&a跳躍提升"
+    material: RABBIT_FOOT
+    effect: JUMP
+    amplifier: 1
+    duration: 600
+    price-vault: 150
+    price-points: 0
+    lore:
+      - "&7效果: &f跳躍提升 II"
+      - "&7持續時間: &f10 分鐘"
+  strength:
+    name: "&c力量提升"
+    material: DIAMOND_SWORD
+    effect: INCREASE_DAMAGE
+    amplifier: 1
+    duration: 600
+    price-vault: 200
+    price-points: 10
+    lore:
+      - "&7效果: &f力量 II"
+      - "&7持續時間: &f10 分鐘"
+  haste:
+    name: "&6挖掘加速"
+    material: GOLDEN_PICKAXE
+    effect: FAST_DIGGING
+    amplifier: 1
+    duration: 600
+    price-vault: 120
+    price-points: 0
+    lore:
+      - "&7效果: &f挖掘加速 II"
+      - "&7持續時間: &f10 分鐘"
+  regeneration:
+    name: "&d生命恢復"
+    material: GOLDEN_APPLE
+    effect: REGENERATION
+    amplifier: 0
+    duration: 300
+    price-vault: 0
+    price-points: 150
+    lore:
+      - "&7效果: &f生命恢復 I"
+      - "&7持續時間: &f5 分鐘"
+  night_vision:
+    name: "&b夜視"
+    material: GOLDEN_CARROT
+    effect: NIGHT_VISION
+    amplifier: 0
+    duration: 1200
+    price-vault: 80
+    price-points: 0
+    lore:
+      - "&7效果: &f夜視"
+      - "&7持續時間: &f20 分鐘"
+  water_breathing:
+    name: "&3水下呼吸"
+    material: PUFFERFISH
+    effect: WATER_BREATHING
+    amplifier: 0
+    duration: 900
+    price-vault: 100
+    price-points: 0
+    lore:
+      - "&7效果: &f水下呼吸"
+      - "&7持續時間: &f15 分鐘"
+  fire_resistance:
+    name: "&4抗火"
+    material: MAGMA_CREAM
+    effect: FIRE_RESISTANCE
+    amplifier: 0
+    duration: 600
+    price-vault: 150
+    price-points: 0
+    lore:
+      - "&7效果: &f抗火"
+      - "&7持續時間: &f10 分鐘"
+  slow_falling:
+    name: "&b緩降"
+    material: FEATHER
+    effect: SLOW_FALLING
+    amplifier: 0
+    duration: 900
+    price-vault: 120
+    price-points: 0
+    lore:
+      - "&7效果: &f緩降"
+      - "&7持續時間: &f15 分鐘"
+      - "&7防止掉落傷害"
+  absorption:
+    name: "&6傷害吸收"
+    material: GOLDEN_CARROT
+    effect: ABSORPTION
+    amplifier: 3
+    duration: 1200
+    price-vault: 300
+    price-points: 20
+    lore:
+      - "&7效果: &f傷害吸收 IV"
+      - "&7持續時間: &f20 分鐘"
+      - "&7額外獲得 8 顆黃心"
+  resistance:
+    name: "&5抗性提升"
+    material: SHIELD
+    effect: DAMAGE_RESISTANCE
+    amplifier: 1
+    duration: 600
+    price-vault: 400
+    price-points: 0
+    lore:
+      - "&7效果: &f抗性提升 II"
+      - "&7持續時間: &f10 分鐘"
+      - "&7減少 40% 受到的傷害"
+  saturation:
+    name: "&2飽食"
+    material: COOKED_BEEF
+    effect: SATURATION
+    amplifier: 0
+    duration: 60
+    price-vault: 80
+    price-points: 0
+    lore:
+      - "&7效果: &f飽食 I"
+      - "&7持續時間: &f1 分鐘"
+      - "&7快速恢復飢餓值"
+  luck:
+    name: "&a幸運"
+    material: EMERALD
+    effect: LUCK
+    amplifier: 2
+    duration: 1800
+    price-vault: 500
+    price-points: 0
+    lore:
+      - "&7效果: &f幸運 III"
+      - "&7持續時間: &f30 分鐘"
+      - "&7增加稀有物品掉落率"
+  dolphin_grace:
+    name: "&b海豚的恩惠"
+    material: HEART_OF_THE_SEA
+    effect: DOLPHINS_GRACE
+    amplifier: 0
+    duration: 600
+    price-vault: 180
+    price-points: 0
+    lore:
+      - "&7效果: &f海豚的恩惠"
+      - "&7持續時間: &f10 分鐘"
+      - "&7在水中游泳更快"
+  conduit_power:
+    name: "&3潮湧能量"
+    material: CONDUIT
+    effect: CONDUIT_POWER
+    amplifier: 0
+    duration: 600
+    price-vault: 350
+    price-points: 0
+    lore:
+      - "&7效果: &f潮湧能量"
+      - "&7持續時間: &f10 分鐘"
+      - "&7賦予水下呼吸、夜視與挖掘加速"
+  hero_of_the_village:
+    name: "&d村莊英雄"
+    material: EMERALD_BLOCK
+    effect: HERO_OF_THE_VILLAGE
+    amplifier: 2
+    duration: 2400
+    price-vault: 800
+    price-points: 0
+    lore:
+      - "&7效果: &f村莊英雄 III"
+      - "&7持續時間: &f40 分鐘"
+      - "&7與村民交易時享有折扣"
+  warrior_combo:
+    name: "&c&l戰士套裝"
+    material: NETHERITE_SWORD
+    effect: INCREASE_DAMAGE
+    amplifier: 0
+    duration: 900
+    price-vault: 1000
+    price-points: 50
+    lore:
+      - "&7包含效果:"
+      - "&f  • 力量 III"
+      - "&f  • 抗性提升 I"
+      - "&f  • 生命恢復 I"
+      - "&7持續時間: &f15 分鐘"
+      - "&6超值組合包！"
+  miner_combo:
+    name: "&6&l礦工套裝"
+    material: NETHERITE_PICKAXE
+    effect: FAST_DIGGING
+    amplifier: 0
+    duration: 1200
+    price-vault: 800
+    price-points: 40
+    lore:
+      - "&7包含效果:"
+      - "&f  • 挖掘加速 III"
+      - "&f  • 夜視"
+      - "&f  • 速度提升 I"
+      - "&7持續時間: &f20 分鐘"
+      - "&6挖礦必備！"
+  explorer_combo:
+    name: "&a&l探險家套裝"
+    material: COMPASS
+    effect: SPEED
+    amplifier: 0
+    duration: 1800
+    price-vault: 1200
+    price-points: 60
+    lore:
+      - "&7包含效果:"
+      - "&f  • 速度提升 III"
+      - "&f  • 跳躍提升 II"
+      - "&f  • 夜視"
+      - "&f  • 緩降"
+      - "&7持續時間: &f30 分鐘"
+      - "&6探索世界的完美選擇！"
+  pvp_combo:
+    name: "&4&lPVP 戰神套裝"
+    material: TOTEM_OF_UNDYING
+    effect: INCREASE_DAMAGE
+    amplifier: 0
+    duration: 600
+    price-vault: 1500
+    price-points: 100
+    lore:
+      - "&7包含效果:"
+      - "&f  • 力量 II"
+      - "&f  • 抗性提升 II"
+      - "&f  • 速度提升 II"
+      - "&f  • 傷害吸收 II"
+      - "&7持續時間: &f10 分鐘"
+      - "&c&l終極 PVP 套裝！"
+  ocean_lord_combo:
+    name: "&3&l深海領主套裝"
+    material: TRIDENT
+    effect: WATER_BREATHING
+    amplifier: 0
+    duration: 1800
+    price-vault: 1300
+    price-points: 80
+    lore:
+      - "&7包含效果:"
+      - "&f  • 水下呼吸"
+      - "&f  • 海豚的恩惠"
+      - "&f  • 夜視"
+      - "&f  • 力量 I"
+      - "&7持續時間: &f30 分鐘"
+      - "&3征服海洋的必備之選！"
+  nether_walker_combo:
+    name: "&4&l獄髓行者套裝"
+    material: NETHER_STAR
+    effect: FIRE_RESISTANCE
+    amplifier: 0
+    duration: 1200
+    price-vault: 1500
+    price-points: 100
+    lore:
+      - "&7包含效果:"
+      - "&f  • 抗火"
+      - "&f  • 速度提升 I"
+      - "&f  • 抗性提升 I"
+      - "&7持續時間: &f20 分鐘"
+      - "&4在地獄橫行無阻！"
+  master_farmer_combo:
+    name: "&2&l神農傳人套裝"
+    material: HAY_BLOCK
+    effect: HASTE
+    amplifier: 0
+    duration: 3600
+    price-vault: 700
+    price-points: 30
+    lore:
+      - "&7包含效果:"
+      - "&f  • 挖掘加速 II"
+      - "&f  • 速度提升 I"
+      - "&f  • 幸運 I"
+      - "&7持續時間: &f1 小時"
+      - "&2享受豐收的喜悅！"
+  titans_aegis_combo:
+    name: "&8&l泰坦之盾套裝"
+    material: NETHERITE_CHESTPLATE
+    effect: DAMAGE_RESISTANCE
+    amplifier: 0
+    duration: 600
+    price-vault: 2000
+    price-points: 150
+    lore:
+      - "&7包含效果:"
+      - "&f  • 抗性提升 II (減傷 40%)"
+      - "&f  • 傷害吸收 IV (額外 8 顆黃心)"
+      - "&f  • 生命恢復 I"
+      - "&7持續時間: &f10 分鐘"
+      - "&8成為隊友最堅實的後盾！"
+  sky_dancer_combo:
+    name: "&b&l蒼穹舞者套裝"
+    material: ELYTRA
+    effect: SLOW_FALLING
+    amplifier: 0
+    duration: 2400
+    price-vault: 1100
+    price-points: 70
+    lore:
+      - "&7包含效果:"
+      - "&f  • 緩降"
+      - "&f  • 夜視"
+      - "&f  • 跳躍提升 II"
+      - "&7持續時間: &f40 分鐘"
+      - "&b在雲端之上自由翱翔！"

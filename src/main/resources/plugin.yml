@@ -1,0 +1,26 @@
+name: buffsystem
+version: 1.0-SNAPSHOT
+main: com.helloyu.buffsystem.Buff
+api-version: 1.18
+author: helloyu
+description: A plugin for buying and managing buffs.
+depend: [Vault]
+softdepend: [PlayerPoints]
+
+commands:
+  buff:
+    description: Opens the buff shop.
+    usage: /buff
+    permission: buff.use
+  buffadmin:
+    description: Admin commands for the Buff plugin.
+    usage: /buffadmin <reload>
+    permission: buff.admin
+
+permissions:
+  buff.use:
+    description: Allows players to use the /buff command.
+    default: true
+  buff.admin:
+    description: Allows admins to use the /buffadmin command.
+    default: op
